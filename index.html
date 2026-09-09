@@ -14,273 +14,426 @@
         }
 
         :root {
-            --bg: #f5f7fa;
+            --bg: #f5f6f8;
             --card: #ffffff;
-            --text: #111827;
-            --muted: #6b7280;
-            --border: #e5e7eb;
-            --primary: #111827;
-            --code-bg: #111827;
-            --code-text: #e5e7eb;
-            --success: #16a34a;
+            --text: #171717;
+            --muted: #737373;
+            --border: #e5e5e5;
+            --hover: #f1f1f1;
+            --code-bg: #111111;
+            --code-text: #e5e5e5;
+        }
+
+        body.dark {
+            --bg: #0d0d0d;
+            --card: #151515;
+            --text: #f5f5f5;
+            --muted: #999999;
+            --border: #292929;
+            --hover: #202020;
+            --code-bg: #080808;
+            --code-text: #e5e5e5;
         }
 
         body {
-            font-family: Inter, -apple-system, BlinkMacSystemFont,
-                         "Segoe UI", Roboto, Arial, sans-serif;
+            font-family:
+                Inter,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                Arial,
+                sans-serif;
+
             background: var(--bg);
             color: var(--text);
             min-height: 100vh;
+
+            transition:
+                background 0.2s ease,
+                color 0.2s ease;
         }
 
-        /* HEADER */
+        /* =========================
+           HEADER
+        ========================= */
+
         header {
-            background: #ffffff;
+            height: 64px;
             border-bottom: 1px solid var(--border);
-            padding: 18px 20px;
+            background: var(--card);
+
             position: sticky;
             top: 0;
-            z-index: 10;
+            z-index: 100;
         }
 
         .header-inner {
-            max-width: 1000px;
+            max-width: 950px;
+            height: 100%;
             margin: auto;
+
+            padding: 0 18px;
+
             display: flex;
             align-items: center;
             justify-content: space-between;
         }
 
         .logo {
-            font-size: 19px;
+            font-size: 17px;
             font-weight: 700;
-            letter-spacing: -0.4px;
+            letter-spacing: -0.3px;
         }
 
-        .badge {
-            font-size: 12px;
-            color: var(--muted);
-            background: #f3f4f6;
-            padding: 6px 10px;
-            border-radius: 20px;
-        }
+        /* Theme button */
 
-        /* MAIN */
-        main {
-            max-width: 1000px;
-            margin: auto;
-            padding: 45px 20px 60px;
-        }
+        .theme-toggle {
+            width: 34px;
+            height: 34px;
 
-        /* HOME */
-        #home h1 {
-            font-size: clamp(28px, 5vw, 42px);
-            letter-spacing: -1px;
-            margin-bottom: 8px;
-        }
+            border: 1px solid var(--border);
+            border-radius: 9px;
 
-        #home p {
-            color: var(--muted);
-            margin-bottom: 30px;
+            background: var(--card);
+            color: var(--text);
+
+            cursor: pointer;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
             font-size: 15px;
+
+            transition: 0.2s;
+        }
+
+        .theme-toggle:hover {
+            background: var(--hover);
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        main {
+            max-width: 950px;
+            margin: auto;
+            padding: 42px 18px 60px;
+        }
+
+        /* =========================
+           HOME
+        ========================= */
+
+        .home-heading {
+            margin-bottom: 28px;
+        }
+
+        .home-heading h1 {
+            font-size: clamp(28px, 5vw, 38px);
+            letter-spacing: -1px;
+            margin-bottom: 7px;
+        }
+
+        .home-heading p {
+            color: var(--muted);
+            font-size: 14px;
         }
 
         .program-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 15px;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+
+            gap: 14px;
         }
 
-        .program-button {
+        .program-card {
             width: 100%;
-            border: 1px solid var(--border);
+
             background: var(--card);
-            border-radius: 14px;
-            padding: 20px;
-            cursor: pointer;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+
+            padding: 18px;
+
+            color: var(--text);
             text-align: left;
-            transition: 0.2s ease;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.18s ease,
+                box-shadow 0.18s ease,
+                border-color 0.18s ease;
         }
 
-        .program-button:hover {
+        .program-card:hover {
             transform: translateY(-2px);
-            border-color: #c7cbd1;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+
+            border-color: #a3a3a3;
+
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.07);
+        }
+
+        body.dark .program-card:hover {
+            border-color: #555;
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.3);
         }
 
         .program-number {
-            display: inline-flex;
+            width: 30px;
+            height: 30px;
+
+            display: flex;
             align-items: center;
             justify-content: center;
-            width: 32px;
-            height: 32px;
-            background: #111827;
-            color: white;
-            border-radius: 9px;
-            font-size: 13px;
+
+            border-radius: 8px;
+
+            background: var(--text);
+            color: var(--bg);
+
+            font-size: 11px;
             font-weight: 700;
-            margin-bottom: 14px;
+
+            margin-bottom: 15px;
         }
 
-        .program-button h2 {
-            font-size: 17px;
+        .program-card h2 {
+            font-size: 16px;
             margin-bottom: 5px;
         }
 
-        .program-button span {
+        .program-card p {
             color: var(--muted);
             font-size: 13px;
         }
 
-        /* PROGRAM PAGE */
-        #programPage {
+        /* =========================
+           PROGRAM PAGE
+        ========================= */
+
+        #program-page {
             display: none;
         }
 
         .back-button {
             border: none;
-            background: transparent;
+            background: none;
+
             color: var(--muted);
-            font-size: 14px;
+
+            font-size: 13px;
+
             cursor: pointer;
+
             padding: 0;
-            margin-bottom: 22px;
+            margin-bottom: 24px;
         }
 
         .back-button:hover {
             color: var(--text);
         }
 
-        .program-title {
-            margin-bottom: 25px;
+        .program-heading {
+            margin-bottom: 24px;
         }
 
-        .program-title h1 {
-            font-size: clamp(26px, 5vw, 36px);
+        .program-heading h1 {
+            font-size: clamp(25px, 5vw, 34px);
             letter-spacing: -0.8px;
-            margin-bottom: 6px;
+
+            margin-bottom: 5px;
         }
 
-        .program-title p {
+        .program-heading p {
             color: var(--muted);
-            font-size: 14px;
+            font-size: 13px;
         }
 
-        /* SECTIONS */
+        /* =========================
+           SECTION
+        ========================= */
+
         .section {
-            background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 14px;
+            background: var(--card);
+
+            border-radius: 12px;
+
             overflow: hidden;
-            margin-bottom: 18px;
+
+            margin-bottom: 15px;
         }
 
         .section-header {
+            min-height: 48px;
+
+            padding: 10px 13px;
+
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
+
             gap: 10px;
-            padding: 13px 15px;
+
             border-bottom: 1px solid var(--border);
         }
 
         .section-title {
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
         }
 
         .copy-button {
             border: 1px solid var(--border);
-            background: #ffffff;
-            color: #374151;
-            padding: 6px 11px;
+
+            background: var(--card);
+            color: var(--text);
+
             border-radius: 7px;
-            font-size: 12px;
+
+            padding: 6px 10px;
+
+            font-size: 11px;
+            font-weight: 600;
+
             cursor: pointer;
+
             transition: 0.15s;
         }
 
         .copy-button:hover {
-            background: #f3f4f6;
+            background: var(--hover);
         }
 
         .copy-button.copied {
-            color: var(--success);
-            border-color: #bbf7d0;
-            background: #f0fdf4;
+            color: #16a34a;
+            border-color: #86efac;
         }
 
-        /* CODE BOX */
+        /* =========================
+           CODE
+        ========================= */
+
         pre {
             margin: 0;
-            padding: 18px;
+
+            padding: 17px;
+
             background: var(--code-bg);
             color: var(--code-text);
+
             overflow-x: auto;
-            font-family: "Cascadia Code", "SFMono-Regular",
-                         Consolas, "Liberation Mono", monospace;
-            font-size: 13px;
+
+            font-family:
+                "Cascadia Code",
+                "SFMono-Regular",
+                Consolas,
+                "Liberation Mono",
+                monospace;
+
+            font-size: 12px;
             line-height: 1.65;
+
             tab-size: 4;
+
             white-space: pre;
         }
 
-        /* INPUT / OUTPUT */
-        .text-content {
-            background: #fafafa;
-            padding: 18px;
+        /* =========================
+           INPUT / OUTPUT
+        ========================= */
+
+        .text-box {
+            background: var(--card);
         }
 
-        .text-content pre {
+        .text-box pre {
             background: transparent;
-            color: #374151;
-            padding: 0;
-            font-size: 13px;
+            color: var(--text);
+
+            padding: 16px;
+
+            font-size: 12px;
             line-height: 1.7;
         }
 
-        /* FOOTER */
+        /* =========================
+           FOOTER
+        ========================= */
+
         footer {
             text-align: center;
-            color: #9ca3af;
-            font-size: 12px;
-            padding: 10px 20px 30px;
+
+            color: var(--muted);
+
+            font-size: 11px;
+
+            padding: 5px 18px 25px;
         }
 
-        /* MOBILE */
+        /* =========================
+           MOBILE
+        ========================= */
+
         @media (max-width: 600px) {
 
             header {
-                padding: 15px;
+                height: 58px;
+            }
+
+            .header-inner {
+                padding: 0 14px;
             }
 
             main {
-                padding: 30px 14px 45px;
+                padding: 30px 13px 45px;
             }
 
-            .badge {
-                display: none;
+            .home-heading {
+                margin-bottom: 22px;
             }
 
-            .section {
+            .program-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .program-card {
+                padding: 15px;
                 border-radius: 11px;
             }
 
+            .program-number {
+                width: 28px;
+                height: 28px;
+                margin-bottom: 12px;
+            }
+
+            .section {
+                border-radius: 10px;
+                margin-bottom: 12px;
+            }
+
             .section-header {
-                padding: 11px 12px;
+                min-height: 44px;
+                padding: 9px 11px;
             }
 
             pre {
                 padding: 14px;
-                font-size: 12px;
+                font-size: 11px;
             }
 
-            .text-content {
+            .text-box pre {
                 padding: 14px;
-            }
-
-            .program-button {
-                padding: 17px;
+                font-size: 11px;
             }
         }
     </style>
@@ -288,276 +441,657 @@
 
 <body>
 
-<header>
-    <div class="header-inner">
-        <div class="logo">Programming Lab</div>
-        <div class="badge">C++ Programs</div>
-    </div>
-</header>
+    <!-- =========================
+         HEADER
+    ========================== -->
 
+    <header>
 
-<main>
+        <div class="header-inner">
 
-    <!-- HOME PAGE -->
-    <section id="home">
-        <div class="program-grid">
+            <div class="logo">
+                Programming Lab
+            </div>
 
-            <button class="program-button" onclick="openProgram()">
-
-                <div class="program-number">01</div>
-
-                <h2>Program 1</h2>
-
-                <span>Matrix Transpose</span>
-
+            <button
+                class="theme-toggle"
+                id="themeToggle"
+                onclick="toggleTheme()"
+                aria-label="Toggle theme">
+                ☾
             </button>
-
-            <!--
-            ADD MORE PROGRAMS HERE LATER
-
-            <button class="program-button" onclick="openProgram2()">
-                <div class="program-number">02</div>
-                <h2>Program 2</h2>
-                <span>Program description</span>
-            </button>
-
-            -->
 
         </div>
 
-    </section>
+    </header>
 
 
-    <!-- PROGRAM 1 PAGE -->
-    <section id="programPage">
+    <!-- =========================
+         MAIN
+    ========================== -->
 
-        <button class="back-button" onclick="goHome()">
-            ← Back to Programs
-        </button>
-
-
-        <div class="program-title">
-            <h1>Program 1</h1>
-            <p>Matrix Transpose using C++</p>
-        </div>
+    <main>
 
 
-        <!-- CODE -->
-        <div class="section">
+        <!-- =========================
+             HOME
+        ========================== -->
 
-            <div class="section-header">
+        <section id="home">
 
-                <div class="section-title">
-                    01 · Code
-                </div>
 
-                <button class="copy-button"
-                        onclick="copyContent('code', this)">
-                    Copy
+            <div class="program-grid">
+
+
+                <!-- PROGRAM 1 -->
+
+                <button
+                    class="program-card"
+                    onclick="openProgram(1)">
+
+                    <div class="program-number">
+                        01
+                    </div>
+
+                
+                    <p>
+                        Matrix Transpose
+                    </p>
+
                 </button>
+
+
+                <!-- PROGRAM 2 -->
+
+                <button
+                    class="program-card"
+                    onclick="openProgram(2)">
+
+                    <div class="program-number">
+                        02
+                    </div>
+
+                    <p>
+                        Singly Linked List
+                    </p>
+
+                </button>
+
+
+                <!-- PROGRAM 3 -->
+
+                <button
+                    class="program-card"
+                    onclick="openProgram(3)">
+
+                    <div class="program-number">
+                        03
+                    </div>
+
+                    <p>
+                        Delete Element from Linked List
+                    </p>
+
+                </button>
+
 
             </div>
 
-            <pre id="code">#include &lt;iostream&gt;
-using namespace std;
+        </section>
+
+
+        <!-- =========================
+             PROGRAM PAGE
+        ========================== -->
+
+        <section id="program-page">
+
+
+            <button
+                class="back-button"
+                onclick="goHome()">
+
+                ← Back to Programs
+
+            </button>
+
+
+            <div class="program-heading">
+
+                <h1 id="program-title">
+                    Program
+                </h1>
+
+                <p id="program-description">
+                    Program details
+                </p>
+
+            </div>
+
+
+            <!-- CODE -->
+
+            <div class="section">
+
+                <div class="section-header">
+
+                    <div class="section-title">
+                        01 · Code
+                    </div>
+
+                    <button
+                        class="copy-button"
+                        onclick="copySection('code', this)">
+
+                        Copy
+
+                    </button>
+
+                </div>
+
+                <pre id="code"></pre>
+
+            </div>
+
+
+            <!-- INPUT -->
+
+            <div class="section">
+
+                <div class="section-header">
+
+                    <div class="section-title">
+                        02 · Input Commands
+                    </div>
+
+                    <button
+                        class="copy-button"
+                        onclick="copySection('input', this)">
+
+                        Copy
+
+                    </button>
+
+                </div>
+
+                <div class="text-box">
+
+                    <pre id="input"></pre>
+
+                </div>
+
+            </div>
+
+
+            <!-- OUTPUT -->
+
+            <div class="section">
+
+                <div class="section-header">
+
+                    <div class="section-title">
+                        03 · Output Result
+                    </div>
+
+                    <button
+                        class="copy-button"
+                        onclick="copySection('output', this)">
+
+                        Copy
+
+                    </button>
+
+                </div>
+
+                <div class="text-box">
+
+                    <pre id="output"></pre>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+    <script>
+
+        /* =================================
+           PROGRAM DATA
+        ================================= */
+
+        const programs = {
+
+            1: {
+
+                title: "Program 1",
+
+                description: "Matrix Transpose using C++",
+
+                code: `#include <iostream>
 
 int main()
 {
     int rows, cols;
-
-    // Input matrix dimensions
-    cout &lt;&lt; "Enter number of rows: ";
-    cin &gt;&gt; rows;
-
-    cout &lt;&lt; "Enter number of columns: ";
-    cin &gt;&gt; cols;
-
     int matrix[10][10];
     int transpose[10][10];
 
-    // Input matrix elements
-    cout &lt;&lt; "Enter matrix elements:\n";
+    std::cout << "Enter number of rows: ";
+    std::cin >> rows;
 
-    for (int i = 0; i &lt; rows; i++)
+    std::cout << "Enter number of columns: ";
+    std::cin >> cols;
+
+    if (rows <= 0 || rows > 10 || cols <= 0 || cols > 10)
     {
-        for (int j = 0; j &lt; cols; j++)
+        std::cout << "Invalid matrix dimensions.";
+        return 1;
+    }
+
+    std::cout << "Enter matrix elements:" << std::endl;
+
+    for (int i = 0; i < rows; i++)
+    {
+        for (int j = 0; j < cols; j++)
         {
-            cin &gt;&gt; matrix[i][j];
+            std::cin >> matrix[i][j];
         }
     }
 
-    // Calculate transpose
-    for (int i = 0; i &lt; rows; i++)
+    for (int i = 0; i < rows; i++)
     {
-        for (int j = 0; j &lt; cols; j++)
+        for (int j = 0; j < cols; j++)
         {
             transpose[j][i] = matrix[i][j];
         }
     }
 
-    // Display original matrix
-    cout &lt;&lt; "\nOriginal Matrix:\n";
+    std::cout << std::endl;
+    std::cout << "Original Matrix:" << std::endl;
 
-    for (int i = 0; i &lt; rows; i++)
+    for (int i = 0; i < rows; i++)
     {
-        for (int j = 0; j &lt; cols; j++)
+        for (int j = 0; j < cols; j++)
         {
-            cout &lt;&lt; matrix[i][j] &lt;&lt; " ";
+            std::cout << matrix[i][j] << " ";
         }
-        cout &lt;&lt; endl;
+
+        std::cout << std::endl;
     }
 
-    // Display transpose
-    cout &lt;&lt; "\nTranspose Matrix:\n";
+    std::cout << std::endl;
+    std::cout << "Transpose Matrix:" << std::endl;
 
-    for (int i = 0; i &lt; cols; i++)
+    for (int i = 0; i < cols; i++)
     {
-        for (int j = 0; j &lt; rows; j++)
+        for (int j = 0; j < rows; j++)
         {
-            cout &lt;&lt; transpose[i][j] &lt;&lt; " ";
+            std::cout << transpose[i][j] << " ";
         }
-        cout &lt;&lt; endl;
+
+        std::cout << std::endl;
     }
 
     return 0;
-}</pre>
+}`,
 
-        </div>
-
-
-        <!-- INPUT -->
-        <div class="section">
-
-            <div class="section-header">
-
-                <div class="section-title">
-                    02 · Input Commands
-                </div>
-
-                <button class="copy-button"
-                        onclick="copyContent('input', this)">
-                    Copy
-                </button>
-
-            </div>
-
-            <div class="text-content">
-
-                <pre id="input">Enter number of rows: 2
+                input: `Enter number of rows: 2
 Enter number of columns: 3
 Enter matrix elements:
 1 2 3
-4 5 6</pre>
+4 5 6`,
 
-            </div>
-
-        </div>
-
-
-        <!-- OUTPUT -->
-        <div class="section">
-
-            <div class="section-header">
-
-                <div class="section-title">
-                    03 · Output Result
-                </div>
-
-                <button class="copy-button"
-                        onclick="copyContent('output', this)">
-                    Copy
-                </button>
-
-            </div>
-
-            <div class="text-content">
-
-                <pre id="output">Original Matrix:
+                output: `Original Matrix:
 1 2 3
 4 5 6
 
 Transpose Matrix:
 1 4
 2 5
-3 6</pre>
+3 6`
 
-            </div>
+            },
 
-        </div>
 
-    </section>
+            2: {
 
-</main>
+                title: "Program 2",
 
-<script>
+                description: "Singly Linked List — Insertion and Display",
 
-    function openProgram() {
-        document.getElementById("home").style.display = "none";
-        document.getElementById("programPage").style.display = "block";
+                code: `#include <iostream>
 
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
+struct Node
+{
+    int data;
+    Node* next;
+};
+
+void insert(Node*& head, int value)
+{
+    Node* newNode = new Node();
+
+    newNode->data = value;
+    newNode->next = nullptr;
+
+    if (head == nullptr)
+    {
+        head = newNode;
+        return;
     }
 
+    Node* temp = head;
 
-    function goHome() {
-        document.getElementById("programPage").style.display = "none";
-        document.getElementById("home").style.display = "block";
-
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
+    while (temp->next != nullptr)
+    {
+        temp = temp->next;
     }
 
+    temp->next = newNode;
+}
 
-    async function copyContent(id, button) {
+void display(Node* head)
+{
+    Node* temp = head;
 
-        const element = document.getElementById(id);
+    while (temp != nullptr)
+    {
+        std::cout << temp->data << " -> ";
+        temp = temp->next;
+    }
 
-        // textContent gives the actual text without HTML formatting
-        const text = element.textContent;
+    std::cout << "NULL" << std::endl;
+}
 
-        try {
+int main()
+{
+    Node* head = nullptr;
 
-            await navigator.clipboard.writeText(text);
+    insert(head, 10);
+    insert(head, 20);
+    insert(head, 30);
+    insert(head, 40);
 
-            const oldText = button.textContent;
+    std::cout << "Linked List: ";
+    display(head);
+
+    return 0;
+}`,
+
+                input: `No user input required.
+
+The program inserts:
+10
+20
+30
+40`,
+
+                output: `Linked List: 10 -> 20 -> 30 -> 40 -> NULL`
+
+            },
+
+
+            3: {
+
+                title: "Program 3",
+
+                description: "Singly Linked List — Delete an Element",
+
+                code: `#include <iostream>
+
+struct Node
+{
+    int data;
+    Node* next;
+};
+
+void insert(Node*& head, int value)
+{
+    Node* newNode = new Node();
+
+    newNode->data = value;
+    newNode->next = nullptr;
+
+    if (head == nullptr)
+    {
+        head = newNode;
+        return;
+    }
+
+    Node* temp = head;
+
+    while (temp->next != nullptr)
+    {
+        temp = temp->next;
+    }
+
+    temp->next = newNode;
+}
+
+void deleteElement(Node*& head, int value)
+{
+    if (head == nullptr)
+    {
+        std::cout << "List is empty." << std::endl;
+        return;
+    }
+
+    if (head->data == value)
+    {
+        Node* temp = head;
+        head = head->next;
+
+        delete temp;
+
+        std::cout << "Element deleted." << std::endl;
+        return;
+    }
+
+    Node* temp = head;
+
+    while (temp->next != nullptr &&
+           temp->next->data != value)
+    {
+        temp = temp->next;
+    }
+
+    if (temp->next == nullptr)
+    {
+        std::cout << "Element not found." << std::endl;
+        return;
+    }
+
+    Node* nodeToDelete = temp->next;
+
+    temp->next = nodeToDelete->next;
+
+    delete nodeToDelete;
+
+    std::cout << "Element deleted." << std::endl;
+}
+
+void display(Node* head)
+{
+    Node* temp = head;
+
+    while (temp != nullptr)
+    {
+        std::cout << temp->data << " -> ";
+        temp = temp->next;
+    }
+
+    std::cout << "NULL" << std::endl;
+}
+
+int main()
+{
+    Node* head = nullptr;
+
+    insert(head, 10);
+    insert(head, 20);
+    insert(head, 30);
+    insert(head, 40);
+
+    std::cout << "Original Linked List: ";
+    display(head);
+
+    deleteElement(head, 30);
+
+    std::cout << "After Deletion: ";
+    display(head);
+
+    return 0;
+}`,
+
+                input: `No user input required.
+
+The program inserts:
+10
+20
+30
+40
+
+Then deletes:
+30`,
+
+                output: `Original Linked List: 10 -> 20 -> 30 -> 40 -> NULL
+Element deleted.
+After Deletion: 10 -> 20 -> 40 -> NULL`
+
+            }
+
+        };
+
+
+        /* =================================
+           OPEN PROGRAM
+        ================================= */
+
+        function openProgram(number)
+        {
+            const program = programs[number];
+
+            document.getElementById("home").style.display = "none";
+
+            document.getElementById("program-page").style.display = "block";
+
+            document.getElementById("program-title").textContent =
+                program.title;
+
+            document.getElementById("program-description").textContent =
+                program.description;
+
+            document.getElementById("code").textContent =
+                program.code;
+
+            document.getElementById("input").textContent =
+                program.input;
+
+            document.getElementById("output").textContent =
+                program.output;
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+
+        /* =================================
+           GO HOME
+        ================================= */
+
+        function goHome()
+        {
+            document.getElementById("program-page").style.display = "none";
+
+            document.getElementById("home").style.display = "block";
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+
+        /* =================================
+           COPY
+        ================================= */
+
+        async function copySection(id, button)
+        {
+            const text =
+                document.getElementById(id).textContent;
+
+            try
+            {
+                await navigator.clipboard.writeText(text);
+            }
+            catch
+            {
+                const textarea =
+                    document.createElement("textarea");
+
+                textarea.value = text;
+
+                document.body.appendChild(textarea);
+
+                textarea.select();
+
+                document.execCommand("copy");
+
+                textarea.remove();
+            }
+
+            const originalText = button.textContent;
 
             button.textContent = "Copied ✓";
+
             button.classList.add("copied");
 
-            setTimeout(() => {
+            setTimeout(function()
+            {
+                button.textContent = originalText;
 
-                button.textContent = oldText;
                 button.classList.remove("copied");
 
             }, 1500);
-
-        } catch (error) {
-
-            // Fallback for older browsers
-            const textarea = document.createElement("textarea");
-
-            textarea.value = text;
-            document.body.appendChild(textarea);
-
-            textarea.select();
-            document.execCommand("copy");
-
-            textarea.remove();
-
-            button.textContent = "Copied ✓";
-
-            setTimeout(() => {
-                button.textContent = "Copy";
-            }, 1500);
         }
-    }
 
-</script>
+
+        /* =================================
+           DARK / LIGHT MODE
+        ================================= */
+
+        const savedTheme =
+            localStorage.getItem("theme");
+
+        if (savedTheme === "dark")
+        {
+            document.body.classList.add("dark");
+
+            document.getElementById("themeToggle").textContent = "☀";
+        }
+
+
+        function toggleTheme()
+        {
+            document.body.classList.toggle("dark");
+
+            const isDark =
+                document.body.classList.contains("dark");
+
+            localStorage.setItem(
+                "theme",
+                isDark ? "dark" : "light"
+            );
+
+            document.getElementById("themeToggle").textContent =
+                isDark ? "☀" : "☾";
+        }
+
+    </script>
 
 </body>
 </html>
