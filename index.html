@@ -1,114 +1,563 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Program Links</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-    *{
-        margin:0;
-        padding:0;
-        box-sizing:border-box;
-        font-family: Arial, sans-serif;
-    }
+    <title>Programming Lab</title>
 
-    body{
-        min-height:100vh;
-        display:flex;
-        justify-content:center;
-        align-items:center;
-        background:#f5f7fa;
-        padding:20px;
-    }
-
-    .container{
-        width:100%;
-        max-width:450px;
-        background:#fff;
-        padding:30px;
-        border-radius:20px;
-        box-shadow:0 10px 30px rgba(0,0,0,0.08);
-    }
-
-    h1{
-        text-align:center;
-        margin-bottom:25px;
-        color:#222;
-        font-size:24px;
-    }
-
-    .btn{
-        display:block;
-        width:100%;
-        text-decoration:none;
-        text-align:center;
-        padding:15px;
-        margin:12px 0;
-        border-radius:12px;
-        background:#111827;
-        color:white;
-        font-size:16px;
-        font-weight:600;
-        transition:0.25s ease;
-    }
-
-    .btn:hover{
-        transform:translateY(-2px);
-        background:#000;
-    }
-
-    .pdf{
-        background:#dc2626;
-    }
-
-    .pdf:hover{
-        background:#b91c1c;
-    }
-
-    @media (max-width:480px){
-        .container{
-            padding:20px;
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
 
-        h1{
-            font-size:20px;
+        :root {
+            --bg: #f5f7fa;
+            --card: #ffffff;
+            --text: #111827;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --primary: #111827;
+            --code-bg: #111827;
+            --code-text: #e5e7eb;
+            --success: #16a34a;
         }
 
-        .btn{
-            padding:14px;
-            font-size:15px;
+        body {
+            font-family: Inter, -apple-system, BlinkMacSystemFont,
+                         "Segoe UI", Roboto, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
         }
-    }
-</style>
+
+        /* HEADER */
+        header {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            padding: 18px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-inner {
+            max-width: 1000px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: -0.4px;
+        }
+
+        .badge {
+            font-size: 12px;
+            color: var(--muted);
+            background: #f3f4f6;
+            padding: 6px 10px;
+            border-radius: 20px;
+        }
+
+        /* MAIN */
+        main {
+            max-width: 1000px;
+            margin: auto;
+            padding: 45px 20px 60px;
+        }
+
+        /* HOME */
+        #home h1 {
+            font-size: clamp(28px, 5vw, 42px);
+            letter-spacing: -1px;
+            margin-bottom: 8px;
+        }
+
+        #home p {
+            color: var(--muted);
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .program-button {
+            width: 100%;
+            border: 1px solid var(--border);
+            background: var(--card);
+            border-radius: 14px;
+            padding: 20px;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.2s ease;
+        }
+
+        .program-button:hover {
+            transform: translateY(-2px);
+            border-color: #c7cbd1;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+        }
+
+        .program-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: #111827;
+            color: white;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .program-button h2 {
+            font-size: 17px;
+            margin-bottom: 5px;
+        }
+
+        .program-button span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* PROGRAM PAGE */
+        #programPage {
+            display: none;
+        }
+
+        .back-button {
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            font-size: 14px;
+            cursor: pointer;
+            padding: 0;
+            margin-bottom: 22px;
+        }
+
+        .back-button:hover {
+            color: var(--text);
+        }
+
+        .program-title {
+            margin-bottom: 25px;
+        }
+
+        .program-title h1 {
+            font-size: clamp(26px, 5vw, 36px);
+            letter-spacing: -0.8px;
+            margin-bottom: 6px;
+        }
+
+        .program-title p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* SECTIONS */
+        .section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .copy-button {
+            border: 1px solid var(--border);
+            background: #ffffff;
+            color: #374151;
+            padding: 6px 11px;
+            border-radius: 7px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+
+        .copy-button:hover {
+            background: #f3f4f6;
+        }
+
+        .copy-button.copied {
+            color: var(--success);
+            border-color: #bbf7d0;
+            background: #f0fdf4;
+        }
+
+        /* CODE BOX */
+        pre {
+            margin: 0;
+            padding: 18px;
+            background: var(--code-bg);
+            color: var(--code-text);
+            overflow-x: auto;
+            font-family: "Cascadia Code", "SFMono-Regular",
+                         Consolas, "Liberation Mono", monospace;
+            font-size: 13px;
+            line-height: 1.65;
+            tab-size: 4;
+            white-space: pre;
+        }
+
+        /* INPUT / OUTPUT */
+        .text-content {
+            background: #fafafa;
+            padding: 18px;
+        }
+
+        .text-content pre {
+            background: transparent;
+            color: #374151;
+            padding: 0;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            color: #9ca3af;
+            font-size: 12px;
+            padding: 10px 20px 30px;
+        }
+
+        /* MOBILE */
+        @media (max-width: 600px) {
+
+            header {
+                padding: 15px;
+            }
+
+            main {
+                padding: 30px 14px 45px;
+            }
+
+            .badge {
+                display: none;
+            }
+
+            .section {
+                border-radius: 11px;
+            }
+
+            .section-header {
+                padding: 11px 12px;
+            }
+
+            pre {
+                padding: 14px;
+                font-size: 12px;
+            }
+
+            .text-content {
+                padding: 14px;
+            }
+
+            .program-button {
+                padding: 17px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-<div class="container">
-    <h1>Program Resources</h1>
+<header>
+    <div class="header-inner">
+        <div class="logo">Programming Lab</div>
+        <div class="badge">C++ Programs</div>
+    </div>
+</header>
 
-    <a href="d.pdf" class="btn pdf" target="_blank">📄 PDF File</a>
 
-    <a href="https://youtu.be/q4Z1ECeiTdk?si=Q8TzRJKeM-P8U84w" class="btn" target="_blank">
-        ▶ PROG 1 YT
-    </a>
+<main>
 
-    <a href="https://youtu.be/6UCnqguv3I0?si=GYJBe5oE0mKsImn3" class="btn" target="_blank">
-        ▶ PROG 2 YT
-    </a>
+    <!-- HOME PAGE -->
+    <section id="home">
+        <div class="program-grid">
 
-    <a href="https://youtu.be/FiPDf061P3s?si=sbVLnhJ1szQFc0zi" class="btn" target="_blank">
-        ▶ PROG 3 YT
-    </a>
+            <button class="program-button" onclick="openProgram()">
 
-    <a href="https://youtu.be/4JgNe0VJwLs?si=inqMrLYZTfaZ5qQa" class="btn" target="_blank">
-        ▶ PROG 4 YT
-    </a>
+                <div class="program-number">01</div>
 
-    <a href="https://youtu.be/FYE2EeE2cN8?si=Ny1YHvL6MXqtf3bl" class="btn" target="_blank">
-        ▶ PROG 5 YT
-    </a>
-</div>
+                <h2>Program 1</h2>
+
+                <span>Matrix Transpose</span>
+
+            </button>
+
+            <!--
+            ADD MORE PROGRAMS HERE LATER
+
+            <button class="program-button" onclick="openProgram2()">
+                <div class="program-number">02</div>
+                <h2>Program 2</h2>
+                <span>Program description</span>
+            </button>
+
+            -->
+
+        </div>
+
+    </section>
+
+
+    <!-- PROGRAM 1 PAGE -->
+    <section id="programPage">
+
+        <button class="back-button" onclick="goHome()">
+            ← Back to Programs
+        </button>
+
+
+        <div class="program-title">
+            <h1>Program 1</h1>
+            <p>Matrix Transpose using C++</p>
+        </div>
+
+
+        <!-- CODE -->
+        <div class="section">
+
+            <div class="section-header">
+
+                <div class="section-title">
+                    01 · Code
+                </div>
+
+                <button class="copy-button"
+                        onclick="copyContent('code', this)">
+                    Copy
+                </button>
+
+            </div>
+
+            <pre id="code">#include &lt;iostream&gt;
+using namespace std;
+
+int main()
+{
+    int rows, cols;
+
+    // Input matrix dimensions
+    cout &lt;&lt; "Enter number of rows: ";
+    cin &gt;&gt; rows;
+
+    cout &lt;&lt; "Enter number of columns: ";
+    cin &gt;&gt; cols;
+
+    int matrix[10][10];
+    int transpose[10][10];
+
+    // Input matrix elements
+    cout &lt;&lt; "Enter matrix elements:\n";
+
+    for (int i = 0; i &lt; rows; i++)
+    {
+        for (int j = 0; j &lt; cols; j++)
+        {
+            cin &gt;&gt; matrix[i][j];
+        }
+    }
+
+    // Calculate transpose
+    for (int i = 0; i &lt; rows; i++)
+    {
+        for (int j = 0; j &lt; cols; j++)
+        {
+            transpose[j][i] = matrix[i][j];
+        }
+    }
+
+    // Display original matrix
+    cout &lt;&lt; "\nOriginal Matrix:\n";
+
+    for (int i = 0; i &lt; rows; i++)
+    {
+        for (int j = 0; j &lt; cols; j++)
+        {
+            cout &lt;&lt; matrix[i][j] &lt;&lt; " ";
+        }
+        cout &lt;&lt; endl;
+    }
+
+    // Display transpose
+    cout &lt;&lt; "\nTranspose Matrix:\n";
+
+    for (int i = 0; i &lt; cols; i++)
+    {
+        for (int j = 0; j &lt; rows; j++)
+        {
+            cout &lt;&lt; transpose[i][j] &lt;&lt; " ";
+        }
+        cout &lt;&lt; endl;
+    }
+
+    return 0;
+}</pre>
+
+        </div>
+
+
+        <!-- INPUT -->
+        <div class="section">
+
+            <div class="section-header">
+
+                <div class="section-title">
+                    02 · Input Commands
+                </div>
+
+                <button class="copy-button"
+                        onclick="copyContent('input', this)">
+                    Copy
+                </button>
+
+            </div>
+
+            <div class="text-content">
+
+                <pre id="input">Enter number of rows: 2
+Enter number of columns: 3
+Enter matrix elements:
+1 2 3
+4 5 6</pre>
+
+            </div>
+
+        </div>
+
+
+        <!-- OUTPUT -->
+        <div class="section">
+
+            <div class="section-header">
+
+                <div class="section-title">
+                    03 · Output Result
+                </div>
+
+                <button class="copy-button"
+                        onclick="copyContent('output', this)">
+                    Copy
+                </button>
+
+            </div>
+
+            <div class="text-content">
+
+                <pre id="output">Original Matrix:
+1 2 3
+4 5 6
+
+Transpose Matrix:
+1 4
+2 5
+3 6</pre>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+    function openProgram() {
+        document.getElementById("home").style.display = "none";
+        document.getElementById("programPage").style.display = "block";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+
+    function goHome() {
+        document.getElementById("programPage").style.display = "none";
+        document.getElementById("home").style.display = "block";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+
+    async function copyContent(id, button) {
+
+        const element = document.getElementById(id);
+
+        // textContent gives the actual text without HTML formatting
+        const text = element.textContent;
+
+        try {
+
+            await navigator.clipboard.writeText(text);
+
+            const oldText = button.textContent;
+
+            button.textContent = "Copied ✓";
+            button.classList.add("copied");
+
+            setTimeout(() => {
+
+                button.textContent = oldText;
+                button.classList.remove("copied");
+
+            }, 1500);
+
+        } catch (error) {
+
+            // Fallback for older browsers
+            const textarea = document.createElement("textarea");
+
+            textarea.value = text;
+            document.body.appendChild(textarea);
+
+            textarea.select();
+            document.execCommand("copy");
+
+            textarea.remove();
+
+            button.textContent = "Copied ✓";
+
+            setTimeout(() => {
+                button.textContent = "Copy";
+            }, 1500);
+        }
+    }
+
+</script>
 
 </body>
 </html>
