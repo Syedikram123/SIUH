@@ -449,6 +449,12 @@ footer{
 
     <div class="program-grid">
 
+        <button class="program-card" type="button" onclick="openProgram(1)">
+            <div class="program-number">01</div>
+            <h2>Program 1</h2>
+            <p>HTML Tags, Background Image, Equation & Lists</p>
+        </button>
+
         <button class="program-card" type="button" onclick="openProgram(7)">
             <div class="program-number">07</div>
             <h2>Program 7</h2>
@@ -524,6 +530,99 @@ footer{
 ========================= */
 
 const programs = {
+
+1:{
+title:"Program 1",
+description:"HTML Tags, Background Image, Equation & Lists",
+
+aim:`Create an HTML page using tags to accomplish the following:
+
+a. A paragraph containing text "All that glitters is not gold". Bold face and italicize this text.
+
+b. Create equation: x = 1/3(y + z)
+
+c. Put a background image to a page and demonstrate all attributes of background image.
+
+d. Create unordered list of 5 fruits and ordered list of 3 flowers.`,
+
+procedure:`1. Go to Start → All Programs → Accessories → Notepad.
+2. Type the HTML code.
+3. Include the <title> tag to give a title to the web page.
+4. Write a paragraph using <p> </p> tags.
+5. Set the background web page by using bgcolor attributes of the body tag.
+6. Create a equation using <p></p>, <sub></sub>, <sup></sup> tag.
+7. Use font tag to display text.
+8. Go to File → Save → save the file with html extension.
+9. Run the html code using browser.`,
+
+code:`<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My First Web Page</title>
+
+    <style>
+        body {
+            background-image: url("image.jpg");
+            background-position: right bottom;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Paragraph</h1>
+
+    <p>
+        <b><i>
+            All that glitters is not gold.
+            Often have you heard that told.
+            Many a man his life hath sold,
+            But my outside to behold.
+            Gilded tombs do worms enfold.
+            Had you been as wise as bold,
+            Young in limbs, in judgment old,
+            Your answer had not been inscrolled.
+            Fare you well; your suit is cold.
+        </i></b>
+    </p>
+
+    <h2>Equation</h2>
+
+    <p>
+        x = 1/3 (y + z)
+    </p>
+
+    <h2>Unordered List</h2>
+
+    <ul>
+        <li>Banana</li>
+        <li>Mango</li>
+        <li>Grapes</li>
+        <li>Apple</li>
+        <li>Orange</li>
+    </ul>
+
+    <h2>Ordered List</h2>
+
+    <ol>
+        <li>Rose</li>
+        <li>Lotus</li>
+        <li>Jasmine</li>
+    </ol>
+
+</body>
+
+</html>`,
+
+output:`The HTML page is displayed with the required paragraph in bold and italic style, a background image with its attributes, the equation x = 1/3(y + z), an unordered list of 5 fruits, and an ordered list of 3 flowers.`
+},
 
 7:{
 title:"Program 7",
