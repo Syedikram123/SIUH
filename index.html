@@ -1,1097 +1,854 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Programming Lab</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        :root {
-            --bg: #f5f6f8;
-            --card: #ffffff;
-            --text: #171717;
-            --muted: #737373;
-            --border: #e5e5e5;
-            --hover: #f1f1f1;
-            --code-bg: #111111;
-            --code-text: #e5e5e5;
-        }
-
-        body.dark {
-            --bg: #0d0d0d;
-            --card: #151515;
-            --text: #f5f5f5;
-            --muted: #999999;
-            --border: #292929;
-            --hover: #202020;
-            --code-bg: #080808;
-            --code-text: #e5e5e5;
-        }
-
-        body {
-            font-family:
-                Inter,
-                -apple-system,
-                BlinkMacSystemFont,
-                "Segoe UI",
-                Roboto,
-                Arial,
-                sans-serif;
-
-            background: var(--bg);
-            color: var(--text);
-            min-height: 100vh;
-
-            transition:
-                background 0.2s ease,
-                color 0.2s ease;
-        }
-
-        /* =========================
-           HEADER
-        ========================= */
-
-        header {
-            height: 64px;
-            border-bottom: 1px solid var(--border);
-            background: var(--card);
-
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .header-inner {
-            max-width: 950px;
-            height: 100%;
-            margin: auto;
-
-            padding: 0 18px;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .logo {
-            font-size: 17px;
-            font-weight: 700;
-            letter-spacing: -0.3px;
-        }
-
-        /* Theme button */
-
-        .theme-toggle {
-            width: 34px;
-            height: 34px;
-
-            border: 1px solid var(--border);
-            border-radius: 9px;
-
-            background: var(--card);
-            color: var(--text);
-
-            cursor: pointer;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            font-size: 15px;
-
-            transition: 0.2s;
-        }
-
-        .theme-toggle:hover {
-            background: var(--hover);
-        }
-
-        /* =========================
-           MAIN
-        ========================= */
-
-        main {
-            max-width: 950px;
-            margin: auto;
-            padding: 42px 18px 60px;
-        }
-
-        /* =========================
-           HOME
-        ========================= */
-
-        .home-heading {
-            margin-bottom: 28px;
-        }
-
-        .home-heading h1 {
-            font-size: clamp(28px, 5vw, 38px);
-            letter-spacing: -1px;
-            margin-bottom: 7px;
-        }
-
-        .home-heading p {
-            color: var(--muted);
-            font-size: 14px;
-        }
-
-        .program-grid {
-            display: grid;
-            grid-template-columns:
-                repeat(auto-fit, minmax(220px, 1fr));
-
-            gap: 14px;
-        }
-
-        .program-card {
-            width: 100%;
-
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 13px;
-
-            padding: 18px;
-
-            color: var(--text);
-            text-align: left;
-
-            cursor: pointer;
-
-            transition:
-                transform 0.18s ease,
-                box-shadow 0.18s ease,
-                border-color 0.18s ease;
-        }
-
-        .program-card:hover {
-            transform: translateY(-2px);
-
-            border-color: #a3a3a3;
-
-            box-shadow:
-                0 8px 25px rgba(0, 0, 0, 0.07);
-        }
-
-        body.dark .program-card:hover {
-            border-color: #555;
-            box-shadow:
-                0 8px 25px rgba(0, 0, 0, 0.3);
-        }
-
-        .program-number {
-            width: 30px;
-            height: 30px;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            border-radius: 8px;
-
-            background: var(--text);
-            color: var(--bg);
-
-            font-size: 11px;
-            font-weight: 700;
-
-            margin-bottom: 15px;
-        }
-
-        .program-card h2 {
-            font-size: 16px;
-            margin-bottom: 5px;
-        }
-
-        .program-card p {
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        /* =========================
-           PROGRAM PAGE
-        ========================= */
-
-        #program-page {
-            display: none;
-        }
-
-        .back-button {
-            border: none;
-            background: none;
-
-            color: var(--muted);
-
-            font-size: 13px;
-
-            cursor: pointer;
-
-            padding: 0;
-            margin-bottom: 24px;
-        }
-
-        .back-button:hover {
-            color: var(--text);
-        }
-
-        .program-heading {
-            margin-bottom: 24px;
-        }
-
-        .program-heading h1 {
-            font-size: clamp(25px, 5vw, 34px);
-            letter-spacing: -0.8px;
-
-            margin-bottom: 5px;
-        }
-
-        .program-heading p {
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        /* =========================
-           SECTION
-        ========================= */
-
-        .section {
-            border: 1px solid var(--border);
-            background: var(--card);
-
-            border-radius: 12px;
-
-            overflow: hidden;
-
-            margin-bottom: 15px;
-        }
-
-        .section-header {
-            min-height: 48px;
-
-            padding: 10px 13px;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-
-            gap: 10px;
-
-            border-bottom: 1px solid var(--border);
-        }
-
-        .section-title {
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        .copy-button {
-            border: 1px solid var(--border);
-
-            background: var(--card);
-            color: var(--text);
-
-            border-radius: 7px;
-
-            padding: 6px 10px;
-
-            font-size: 11px;
-            font-weight: 600;
-
-            cursor: pointer;
-
-            transition: 0.15s;
-        }
-
-        .copy-button:hover {
-            background: var(--hover);
-        }
-
-        .copy-button.copied {
-            color: #16a34a;
-            border-color: #86efac;
-        }
-
-        /* =========================
-           CODE
-        ========================= */
-
-        pre {
-            margin: 0;
-
-            padding: 17px;
-
-            background: var(--code-bg);
-            color: var(--code-text);
-
-            overflow-x: auto;
-
-            font-family:
-                "Cascadia Code",
-                "SFMono-Regular",
-                Consolas,
-                "Liberation Mono",
-                monospace;
-
-            font-size: 12px;
-            line-height: 1.65;
-
-            tab-size: 4;
-
-            white-space: pre;
-        }
-
-        /* =========================
-           INPUT / OUTPUT
-        ========================= */
-
-        .text-box {
-            background: var(--card);
-        }
-
-        .text-box pre {
-            background: transparent;
-            color: var(--text);
-
-            padding: 16px;
-
-            font-size: 12px;
-            line-height: 1.7;
-        }
-
-        /* =========================
-           FOOTER
-        ========================= */
-
-        footer {
-            text-align: center;
-
-            color: var(--muted);
-
-            font-size: 11px;
-
-            padding: 5px 18px 25px;
-        }
-
-        /* =========================
-           MOBILE
-        ========================= */
-
-        @media (max-width: 600px) {
-
-            header {
-                height: 58px;
-            }
-
-            .header-inner {
-                padding: 0 14px;
-            }
-
-            main {
-                padding: 30px 13px 45px;
-            }
-
-            .home-heading {
-                margin-bottom: 22px;
-            }
-
-            .program-grid {
-                grid-template-columns: 1fr;
-                gap: 10px;
-            }
-
-            .program-card {
-                padding: 15px;
-                border-radius: 11px;
-            }
-
-            .program-number {
-                width: 28px;
-                height: 28px;
-                margin-bottom: 12px;
-            }
-
-            .section {
-                border-radius: 10px;
-                margin-bottom: 12px;
-            }
-
-            .section-header {
-                min-height: 44px;
-                padding: 9px 11px;
-            }
-
-            pre {
-                padding: 14px;
-                font-size: 11px;
-            }
-
-            .text-box pre {
-                padding: 14px;
-                font-size: 11px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>404 — Page Not Found</title>
+<!-- Web Programming Lab v2: desktop + mobile 3-click lock -->
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+html,body{
+    width:100%;
+    min-height:100%;
+}
+
+body{
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    background:#000;
+    color:#fff;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* =========================
+   404 PRIVACY LANDING PAGE
+========================= */
+
+#not-found{
+    min-height:100vh;
+    min-height:100svh;
+    min-height:100dvh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    background:#000;
+    position:relative;
+    overflow:hidden;
+    user-select:none;
+}
+
+.error-wrap{
+    width:min(760px,100%);
+    text-align:center;
+}
+
+.error-code{
+    display:block;
+    width:max-content;
+    max-width:100%;
+    margin:0 auto;
+    border:0;
+    background:transparent;
+    font-family:inherit;
+    font-size:clamp(110px,25vw,230px);
+    line-height:.78;
+    font-weight:800;
+    letter-spacing:-.09em;
+    color:#fff;
+    opacity:.97;
+    cursor:pointer;
+    padding:0 8px;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+}
+
+.error-code:active{
+    transform:scale(.99);
+}
+
+.error-title{
+    display:inline-block;
+    margin-top:34px;
+    border:0;
+    background:none;
+    color:#fff;
+    font-family:inherit;
+    font-size:clamp(20px,4vw,31px);
+    font-weight:650;
+    letter-spacing:-.03em;
+    cursor:pointer;
+    padding:10px 14px;
+    border-radius:10px;
+    -webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;
+}
+
+.error-title:active{
+    transform:scale(.98);
+}
+
+.error-subtitle{
+    margin-top:8px;
+    color:#777;
+    font-size:14px;
+    line-height:1.6;
+}
+
+.hint{
+    margin-top:34px;
+    color:#252525;
+    font-size:10px;
+    min-height:15px;
+}
+
+/* =========================
+   PROGRAM APP
+========================= */
+
+#app{
+    display:none;
+    min-height:100vh;
+    min-height:100dvh;
+    background:var(--bg);
+    color:var(--text);
+}
+
+:root{
+    --bg:#f5f6f8;
+    --card:#fff;
+    --text:#171717;
+    --muted:#737373;
+    --border:#e5e5e5;
+    --hover:#f1f1f1;
+    --code-bg:#111;
+    --code-text:#e5e5e5;
+}
+
+body.dark{
+    --bg:#0d0d0d;
+    --card:#151515;
+    --text:#f5f5f5;
+    --muted:#999;
+    --border:#292929;
+    --hover:#202020;
+    --code-bg:#080808;
+    --code-text:#e5e5e5;
+}
+
+#app header{
+    height:64px;
+    border-bottom:1px solid var(--border);
+    background:var(--card);
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+.header-inner{
+    max-width:950px;
+    height:100%;
+    margin:auto;
+    padding:0 18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-size:17px;
+    font-weight:700;
+    letter-spacing:-.3px;
+}
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:7px;
+}
+
+.header-button{
+    height:34px;
+    min-width:34px;
+    padding:0 10px;
+    border:1px solid var(--border);
+    border-radius:9px;
+    background:var(--card);
+    color:var(--text);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    font-weight:600;
+    -webkit-tap-highlight-color:transparent;
+}
+
+.header-button:hover{
+    background:var(--hover);
+}
+
+.theme-toggle{
+    width:34px;
+    padding:0;
+    font-size:15px;
+}
+
+main{
+    max-width:950px;
+    margin:auto;
+    padding:42px 18px 60px;
+}
+
+.home-heading{
+    margin-bottom:28px;
+}
+
+.home-heading h1{
+    font-size:clamp(28px,5vw,38px);
+    letter-spacing:-1px;
+    margin-bottom:7px;
+}
+
+.home-heading p{
+    color:var(--muted);
+    font-size:14px;
+}
+
+.program-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:14px;
+}
+
+.program-card{
+    width:100%;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:13px;
+    padding:18px;
+    color:var(--text);
+    text-align:left;
+    cursor:pointer;
+    transition:.18s;
+}
+
+.program-card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 25px rgba(0,0,0,.07);
+}
+
+.program-number{
+    width:30px;
+    height:30px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:8px;
+    background:var(--text);
+    color:var(--bg);
+    font-size:11px;
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.program-card h2{
+    font-size:16px;
+    margin-bottom:5px;
+}
+
+.program-card p{
+    color:var(--muted);
+    font-size:13px;
+}
+
+#program-page{display:none}
+
+.back-button{
+    border:none;
+    background:none;
+    color:var(--muted);
+    font-size:13px;
+    cursor:pointer;
+    padding:0;
+    margin-bottom:24px;
+}
+
+.back-button:hover{color:var(--text)}
+
+.program-heading{margin-bottom:24px}
+
+.program-heading h1{
+    font-size:clamp(25px,5vw,34px);
+    letter-spacing:-.8px;
+    margin-bottom:5px;
+}
+
+.program-heading p{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.section{
+    border:1px solid var(--border);
+    background:var(--card);
+    border-radius:12px;
+    overflow:hidden;
+    margin-bottom:15px;
+}
+
+.section-header{
+    min-height:48px;
+    padding:10px 13px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    border-bottom:1px solid var(--border);
+}
+
+.section-title{
+    font-size:13px;
+    font-weight:700;
+}
+
+.copy-button{
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    border-radius:7px;
+    padding:6px 10px;
+    font-size:11px;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.copy-button:hover{background:var(--hover)}
+.copy-button.copied{color:#16a34a}
+
+pre{
+    margin:0;
+    padding:17px;
+    background:var(--code-bg);
+    color:var(--code-text);
+    overflow-x:auto;
+    font-family:"Cascadia Code","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+    font-size:12px;
+    line-height:1.65;
+    tab-size:4;
+    white-space:pre-wrap;
+    word-break:break-word;
+}
+
+.text-box pre{
+    background:transparent;
+    color:var(--text);
+    padding:16px;
+    font-size:12px;
+    line-height:1.7;
+}
+
+footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:11px;
+    padding:5px 18px 25px;
+}
+
+/* Privacy curtain: appears whenever the browser/window is leaving the page. */
+#privacy-curtain{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:99999;
+    background:#000;
+    color:#fff;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:24px;
+}
+
+#privacy-curtain.active{display:flex}
+
+#privacy-curtain div{
+    color:#555;
+    font-size:12px;
+}
+
+@media(max-width:600px){
+    #app header{height:58px}
+    .header-inner{padding:0 14px}
+    .logo{font-size:15px}
+    .header-button{height:32px}
+    main{padding:30px 13px 45px}
+    .program-grid{grid-template-columns:1fr;gap:10px}
+    .program-card{padding:15px;border-radius:11px}
+    .program-number{width:28px;height:28px;margin-bottom:12px}
+    .section{border-radius:10px;margin-bottom:12px}
+    .section-header{min-height:44px;padding:9px 11px}
+    pre{padding:14px;font-size:11px}
+    .text-box pre{padding:14px;font-size:11px}
+}
+</style>
 </head>
 
 <body>
 
-    <!-- =========================
-         HEADER
-    ========================== -->
+<!-- Always-visible first screen -->
+<section id="not-found" aria-label="Page not found">
+    <div class="error-wrap">
+        <!-- Both the 404 number and the title are part of the 3-click unlock target. -->
+        <button class="error-code error-unlock" id="errorCodeButton" type="button"
+                aria-label="404 Error">404</button>
 
-    <header>
+        <button class="error-title error-unlock" id="unlockButton" type="button">
+            Page Not Found
+        </button>
 
-        <div class="header-inner">
+        <p class="error-subtitle">
+            The page you are looking for doesn't exist or has been moved.
+        </p>
 
-            <div class="logo">
-                Programming Lab
-            </div>
+        <div class="hint" id="unlockHint" aria-hidden="true"></div>
+    </div>
+</section>
 
-            <button
-                class="theme-toggle"
-                id="themeToggle"
-                onclick="toggleTheme()"
-                aria-label="Toggle theme">
-                ☾
-            </button>
+<!-- Protected content -->
+<section id="app">
+
+<header>
+    <div class="header-inner">
+        <div class="logo">Web Programming Lab</div>
+
+        <div class="header-actions">
+            <!-- This returns to the 404 screen and requires 3 clicks again -->
+            <button class="header-button"
+                    type="button"
+                    onclick="show404()"
+                    aria-label="Return to error page">404</button>
+
+            <button class="header-button theme-toggle"
+                    id="themeToggle"
+                    type="button"
+                    onclick="toggleTheme()"
+                    aria-label="Toggle light and dark mode">☾</button>
+        </div>
+    </div>
+</header>
+
+<main>
+
+<section id="home">
+
+    <div class="program-grid">
+
+        <button class="program-card" type="button" onclick="openProgram(7)">
+            <div class="program-number">07</div>
+            <h2>Program 7</h2>
+            <p>HTML5 SVG, MathML & Meta Refresh</p>
+        </button>
+
+        <button class="program-card" type="button" onclick="openProgram(8)">
+            <div class="program-number">08</div>
+            <h2>Program 8</h2>
+            <p>Calculator Interface using HTML & CSS</p>
+        </button>
+
+    </div>
+</section>
+
+<section id="program-page">
+
+    <button class="back-button" type="button" onclick="goHome()">
+        ← Back to Programs
+    </button>
+
+    <div class="program-heading">
+        <h1 id="program-title">Program</h1>
+        <p id="program-description">Program details</p>
+    </div>
+
+    <div class="section">
+        <div class="section-header">
+            <div class="section-title">01 · Aim</div>
+            <button class="copy-button" onclick="copySection('aim',this)">Copy</button>
+        </div>
+        <div class="text-box"><pre id="aim"></pre></div>
+    </div>
+
+    <div class="section">
+        <div class="section-header">
+            <div class="section-title">02 · Procedure</div>
+            <button class="copy-button" onclick="copySection('procedure',this)">Copy</button>
+        </div>
+        <div class="text-box"><pre id="procedure"></pre></div>
+    </div>
+
+    <div class="section">
+        <div class="section-header">
+            <div class="section-title">03 · Code</div>
+            <button class="copy-button" onclick="copySection('code',this)">Copy</button>
+        </div>
+        <pre id="code"></pre>
+    </div>
+
+    <div class="section">
+        <div class="section-header">
+            <div class="section-title">04 · Output / Result</div>
+            <button class="copy-button" onclick="copySection('output',this)">Copy</button>
+        </div>
+        <div class="text-box"><pre id="output"></pre></div>
+    </div>
+
+</section>
+
+</main>
+
+</section>
+
+<!-- Black screen used while the browser/app is being backgrounded -->
+<div id="privacy-curtain" aria-hidden="true">
+    <div>404 — Page Not Found</div>
+</div>
+
+<script>
+/* =========================
+   PROGRAM DATA
+========================= */
+
+const programs = {
+
+7:{
+title:"Program 7",
+description:"HTML5 SVG, MathML & Meta Refresh",
+
+aim:`Use HTML5 for performing the following tasks:
+
+• Draw a square using HTML5 SVG, fill the square with green color and make 6px brown stroke width.
+
+• Write the following mathematical expression using HTML5 MathML:
+  d = x² − y²
+
+• Redirect the current page to another page after 5 seconds using HTML5 meta tag.`,
+
+procedure:`1. Go to Start → All Programs → Accessories → Notepad.
+2. Type the HTML code.
+3. Define the redirect time and redirecting URL in the meta tag.
+4. Use the scalable vector graphic (SVG) element and draw a square using <rect> tag to give values like height, width, x, y and fill; provide the stroke width in the <rect> tag.
+5. Use the <math>...</math> tag to use MathML and display the required mathematical expression.
+6. Save the file as an HTML file.
+7. Run the code in a browser.`,
+
+code:`<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+
+    <meta http-equiv="refresh"
+          content="5;url=https://www.google.com">
+
+    <title>HTML5 SVG</title>
+</head>
+
+<body>
+
+    <svg width="200" height="200">
+        <rect x="50" y="50"
+              width="100" height="100"
+              fill="green"
+              stroke="brown"
+              stroke-width="6">
+        </rect>
+    </svg>
+
+    <h3>Mathematical Expression</h3>
+
+    <math>
+        <mi>d</mi>
+        <mo>=</mo>
+        <msup>
+            <mi>x</mi>
+            <mn>2</mn>
+        </msup>
+        <mo>-</mo>
+        <msup>
+            <mi>y</mi>
+            <mn>2</mn>
+        </msup>
+    </math>
+
+</body>
+</html>`,
+
+output:`The required SVG square is displayed with:
+• Green fill
+• 6px brown stroke
+
+The mathematical expression is displayed as:
+d = x² − y²
+
+The page redirects after 5 seconds.`
+},
+
+8:{
+title:"Program 8",
+description:"Calculator Interface using HTML and CSS",
+
+aim:`Create a calculator interface with HTML and CSS.`,
+
+procedure:`1. Go to Start → All Programs → Accessories → Notepad.
+2. Type the HTML code.
+3. Link the CSS file using the <link>...</link> tag.
+4. Create a div for the calculator.
+5. Create the buttons of the calculator.
+6. Write CSS for all tags and classes.
+7. Save the file with the HTML tag.
+8. Run the file in browser.`,
+
+code:`<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>HTML5 Calculator</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+</head>
+
+<body>
+
+    <div class="calculator">
+
+        <div class="display">
+            <p id="result">0</p>
+        </div>
+
+        <div class="buttons">
+
+            <button onclick="appendToDisplay('7')">7</button>
+            <button onclick="appendToDisplay('8')">8</button>
+            <button onclick="appendToDisplay('9')">9</button>
+            <button onclick="appendToDisplay('/')">/</button>
+
+            <button onclick="appendToDisplay('4')">4</button>
+            <button onclick="appendToDisplay('5')">5</button>
+            <button onclick="appendToDisplay('6')">6</button>
+            <button onclick="appendToDisplay('*')">*</button>
+
+            <button onclick="appendToDisplay('1')">1</button>
+            <button onclick="appendToDisplay('2')">2</button>
+            <button onclick="appendToDisplay('3')">3</button>
+            <button onclick="appendToDisplay('-')">-</button>
+
+            <button onclick="appendToDisplay('0')">0</button>
+            <button onclick="appendToDisplay('.')">.</button>
+            <button onclick="calculate()">=</button>
+            <button onclick="appendToDisplay('+')">+</button>
+
+            <button onclick="clearDisplay()">C</button>
 
         </div>
 
-    </header>
+    </div>
 
+</body>
+</html>`,
 
-    <!-- =========================
-         MAIN
-    ========================== -->
-
-    <main>
-
-
-        <!-- =========================
-             HOME
-        ========================== -->
-
-        <section id="home">
-
-
-            <div class="program-grid">
-
-
-                <!-- PROGRAM 1 -->
-
-                <button
-                    class="program-card"
-                    onclick="openProgram(1)">
-
-                    <div class="program-number">
-                        01
-                    </div>
-
-                
-                    <p>
-                        Matrix Transpose
-                    </p>
-
-                </button>
-
-
-                <!-- PROGRAM 2 -->
-
-                <button
-                    class="program-card"
-                    onclick="openProgram(2)">
-
-                    <div class="program-number">
-                        02
-                    </div>
-
-                    <p>
-                        Singly Linked List
-                    </p>
-
-                </button>
-
-
-                <!-- PROGRAM 3 -->
-
-                <button
-                    class="program-card"
-                    onclick="openProgram(3)">
-
-                    <div class="program-number">
-                        03
-                    </div>
-
-                    <p>
-                        Delete Element from Linked List
-                    </p>
-
-                </button>
-
-
-            </div>
-
-        </section>
-
-
-        <!-- =========================
-             PROGRAM PAGE
-        ========================== -->
-
-        <section id="program-page">
-
-
-            <button
-                class="back-button"
-                onclick="goHome()">
-
-                ← Back to Programs
-
-            </button>
-
-
-            <div class="program-heading">
-
-                <h1 id="program-title">
-                    Program
-                </h1>
-
-                <p id="program-description">
-                    Program details
-                </p>
-
-            </div>
-
-
-            <!-- CODE -->
-
-            <div class="section">
-
-                <div class="section-header">
-
-                    <div class="section-title">
-                        01 · Code
-                    </div>
-
-                    <button
-                        class="copy-button"
-                        onclick="copySection('code', this)">
-
-                        Copy
-
-                    </button>
-
-                </div>
-
-                <pre id="code"></pre>
-
-            </div>
-
-
-            <!-- INPUT -->
-
-            <div class="section">
-
-                <div class="section-header">
-
-                    <div class="section-title">
-                        02 · Input Commands
-                    </div>
-
-                    <button
-                        class="copy-button"
-                        onclick="copySection('input', this)">
-
-                        Copy
-
-                    </button>
-
-                </div>
-
-                <div class="text-box">
-
-                    <pre id="input"></pre>
-
-                </div>
-
-            </div>
-
-
-            <!-- OUTPUT -->
-
-            <div class="section">
-
-                <div class="section-header">
-
-                    <div class="section-title">
-                        03 · Output Result
-                    </div>
-
-                    <button
-                        class="copy-button"
-                        onclick="copySection('output', this)">
-
-                        Copy
-
-                    </button>
-
-                </div>
-
-                <div class="text-box">
-
-                    <pre id="output"></pre>
-
-                </div>
-
-            </div>
-
-
-        </section>
-
-    </main>
-    <script>
-
-        /* =================================
-           PROGRAM DATA
-        ================================= */
-
-        const programs = {
-
-            1: {
-
-                title: "Program 1",
-
-                description: "Matrix Transpose using C++",
-
-                code: `#include <iostream>
-
-int main()
-{
-    int rows, cols;
-    int matrix[10][10];
-    int transpose[10][10];
-
-    std::cout << "Enter number of rows: ";
-    std::cin >> rows;
-
-    std::cout << "Enter number of columns: ";
-    std::cin >> cols;
-
-    if (rows <= 0 || rows > 10 || cols <= 0 || cols > 10)
-    {
-        std::cout << "Invalid matrix dimensions.";
-        return 1;
-    }
-
-    std::cout << "Enter matrix elements:" << std::endl;
-
-    for (int i = 0; i < rows; i++)
-    {
-        for (int j = 0; j < cols; j++)
-        {
-            std::cin >> matrix[i][j];
-        }
-    }
-
-    for (int i = 0; i < rows; i++)
-    {
-        for (int j = 0; j < cols; j++)
-        {
-            transpose[j][i] = matrix[i][j];
-        }
-    }
-
-    std::cout << std::endl;
-    std::cout << "Original Matrix:" << std::endl;
-
-    for (int i = 0; i < rows; i++)
-    {
-        for (int j = 0; j < cols; j++)
-        {
-            std::cout << matrix[i][j] << " ";
-        }
-
-        std::cout << std::endl;
-    }
-
-    std::cout << std::endl;
-    std::cout << "Transpose Matrix:" << std::endl;
-
-    for (int i = 0; i < cols; i++)
-    {
-        for (int j = 0; j < rows; j++)
-        {
-            std::cout << transpose[i][j] << " ";
-        }
-
-        std::cout << std::endl;
-    }
-
-    return 0;
-}`,
-
-                input: `Enter number of rows: 2
-Enter number of columns: 3
-Enter matrix elements:
-1 2 3
-4 5 6`,
-
-                output: `Original Matrix:
-1 2 3
-4 5 6
-
-Transpose Matrix:
-1 4
-2 5
-3 6`
-
-            },
-
-
-            2: {
-
-                title: "Program 2",
-
-                description: "Singly Linked List — Insertion and Display",
-
-                code: `#include <iostream>
-
-struct Node
-{
-    int data;
-    Node* next;
+output:`A calculator interface is displayed using HTML and CSS, containing a display area and calculator buttons.`
+}
 };
 
-void insert(Node*& head, int value)
-{
-    Node* newNode = new Node();
+/* =========================
+   404 -> 3 CLICK UNLOCK
+========================= */
 
-    newNode->data = value;
-    newNode->next = nullptr;
+let unlockClicks = 0;
 
-    if (head == nullptr)
-    {
-        head = newNode;
-        return;
+const unlockButton = document.getElementById("unlockButton");
+const errorCodeButton = document.getElementById("errorCodeButton");
+const unlockHint = document.getElementById("unlockHint");
+
+function handleUnlock(){
+    unlockClicks += 1;
+
+    /*
+      No time limit: the user can click/tap 3 times at their
+      own speed. This is more reliable on both desktop and mobile.
+    */
+    if(unlockClicks >= 3){
+        unlockClicks = 0;
+        unlockHint.textContent = "";
+        openApp();
     }
-
-    Node* temp = head;
-
-    while (temp->next != nullptr)
-    {
-        temp = temp->next;
-    }
-
-    temp->next = newNode;
 }
 
-void display(Node* head)
-{
-    Node* temp = head;
+unlockButton.addEventListener("click", handleUnlock);
+errorCodeButton.addEventListener("click", handleUnlock);
 
-    while (temp != nullptr)
-    {
-        std::cout << temp->data << " -> ";
-        temp = temp->next;
-    }
+/* =========================
+   OPEN / CLOSE APP
+========================= */
 
-    std::cout << "NULL" << std::endl;
+function openApp(){
+    document.getElementById("not-found").style.display = "none";
+    document.getElementById("app").style.display = "block";
+
+    document.title = "Web Programming Lab";
+    window.scrollTo({top:0,behavior:"instant"});
 }
 
-int main()
-{
-    Node* head = nullptr;
+function show404(){
+    /*
+      Clear visible program information before returning to the
+      privacy landing page. Refreshing the file also starts here.
+    */
+    document.getElementById("program-page").style.display = "none";
+    document.getElementById("home").style.display = "block";
+    document.getElementById("app").style.display = "none";
+    document.getElementById("not-found").style.display = "flex";
 
-    insert(head, 10);
-    insert(head, 20);
-    insert(head, 30);
-    insert(head, 40);
+    document.title = "404 — Page Not Found";
 
-    std::cout << "Linked List: ";
-    display(head);
+    unlockClicks = 0;
+    unlockHint.textContent = "";
 
-    return 0;
-}`,
-
-                input: `No user input required.
-
-The program inserts:
-10
-20
-30
-40`,
-
-                output: `Linked List: 10 -> 20 -> 30 -> 40 -> NULL`
-
-            },
-
-
-            3: {
-
-                title: "Program 3",
-
-                description: "Singly Linked List — Delete an Element",
-
-                code: `#include <iostream>
-
-struct Node
-{
-    int data;
-    Node* next;
-};
-
-void insert(Node*& head, int value)
-{
-    Node* newNode = new Node();
-
-    newNode->data = value;
-    newNode->next = nullptr;
-
-    if (head == nullptr)
-    {
-        head = newNode;
-        return;
-    }
-
-    Node* temp = head;
-
-    while (temp->next != nullptr)
-    {
-        temp = temp->next;
-    }
-
-    temp->next = newNode;
+    window.scrollTo({top:0,behavior:"instant"});
 }
 
-void deleteElement(Node*& head, int value)
-{
-    if (head == nullptr)
-    {
-        std::cout << "List is empty." << std::endl;
-        return;
-    }
-
-    if (head->data == value)
-    {
-        Node* temp = head;
-        head = head->next;
-
-        delete temp;
-
-        std::cout << "Element deleted." << std::endl;
-        return;
-    }
-
-    Node* temp = head;
-
-    while (temp->next != nullptr &&
-           temp->next->data != value)
-    {
-        temp = temp->next;
-    }
-
-    if (temp->next == nullptr)
-    {
-        std::cout << "Element not found." << std::endl;
-        return;
-    }
-
-    Node* nodeToDelete = temp->next;
-
-    temp->next = nodeToDelete->next;
-
-    delete nodeToDelete;
-
-    std::cout << "Element deleted." << std::endl;
+function goHome(){
+    show404();
 }
 
-void display(Node* head)
-{
-    Node* temp = head;
+/* =========================
+   PROGRAM PAGE
+========================= */
 
-    while (temp != nullptr)
-    {
-        std::cout << temp->data << " -> ";
-        temp = temp->next;
-    }
+function openProgram(number){
+    const program = programs[number];
 
-    std::cout << "NULL" << std::endl;
+    document.getElementById("home").style.display = "none";
+    document.getElementById("program-page").style.display = "block";
+
+    document.getElementById("program-title").textContent = program.title;
+    document.getElementById("program-description").textContent = program.description;
+    document.getElementById("aim").textContent = program.aim;
+    document.getElementById("procedure").textContent = program.procedure;
+    document.getElementById("code").textContent = program.code;
+    document.getElementById("output").textContent = program.output;
+
+    window.scrollTo({top:0,behavior:"instant"});
 }
 
-int main()
-{
-    Node* head = nullptr;
+/* =========================
+   COPY
+========================= */
 
-    insert(head, 10);
-    insert(head, 20);
-    insert(head, 30);
-    insert(head, 40);
+async function copySection(id,button){
+    const text = document.getElementById(id).textContent;
 
-    std::cout << "Original Linked List: ";
-    display(head);
+    try{
+        await navigator.clipboard.writeText(text);
+    }catch(e){
+        const textarea = document.createElement("textarea");
+        textarea.value = text;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        textarea.remove();
+    }
 
-    deleteElement(head, 30);
+    const originalText = button.textContent;
+    button.textContent = "Copied ✓";
+    button.classList.add("copied");
 
-    std::cout << "After Deletion: ";
-    display(head);
+    setTimeout(function(){
+        button.textContent = originalText;
+        button.classList.remove("copied");
+    },1200);
+}
 
-    return 0;
-}`,
+/* =========================
+   THEME
+========================= */
 
-                input: `No user input required.
+const savedTheme = localStorage.getItem("theme");
 
-The program inserts:
-10
-20
-30
-40
+if(savedTheme === "dark"){
+    document.body.classList.add("dark");
+    document.getElementById("themeToggle").textContent = "☀";
+}
 
-Then deletes:
-30`,
+function toggleTheme(){
+    document.body.classList.toggle("dark");
 
-                output: `Original Linked List: 10 -> 20 -> 30 -> 40 -> NULL
-Element deleted.
-After Deletion: 10 -> 20 -> 40 -> NULL`
+    const isDark = document.body.classList.contains("dark");
 
-            }
+    localStorage.setItem("theme",isDark ? "dark" : "light");
 
-        };
+    document.getElementById("themeToggle").textContent =
+        isDark ? "☀" : "☾";
+}
 
+/* =========================
+   PRIVACY / RECENTS PROTECTION
+=========================
 
-        /* =================================
-           OPEN PROGRAM
-        ================================= */
+   Browsers/phones control the actual app-switcher screenshot,
+   so a webpage cannot guarantee what the OS stores. These
+   handlers immediately replace protected content with a black
+   404/privacy screen when the document is backgrounded/hidden
+   or unloaded.
+*/
 
-        function openProgram(number)
-        {
-            const program = programs[number];
+const privacyCurtain = document.getElementById("privacy-curtain");
 
-            document.getElementById("home").style.display = "none";
+function protectScreen(){
+    privacyCurtain.classList.add("active");
 
-            document.getElementById("program-page").style.display = "block";
-
-            document.getElementById("program-title").textContent =
-                program.title;
-
-            document.getElementById("program-description").textContent =
-                program.description;
-
-            document.getElementById("code").textContent =
-                program.code;
-
-            document.getElementById("input").textContent =
-                program.input;
-
-            document.getElementById("output").textContent =
-                program.output;
-
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
+    /*
+      If the protected app was open, force the visible DOM back
+      to the 404 screen so returning to the page starts locked.
+    */
+    if(document.getElementById("app").style.display === "block"){
+        document.getElementById("program-page").style.display = "none";
+        document.getElementById("home").style.display = "block";
+        document.getElementById("app").style.display = "none";
+        document.getElementById("not-found").style.display = "flex";
+        document.title = "404 — Page Not Found";
+        unlockClicks = 0;
         }
+}
 
+function restoreScreen(){
+    privacyCurtain.classList.remove("active");
+}
 
-        /* =================================
-           GO HOME
-        ================================= */
+document.addEventListener("visibilitychange",function(){
+    if(document.hidden){
+        protectScreen();
+    }else{
+        restoreScreen();
+    }
+});
 
-        function goHome()
-        {
-            document.getElementById("program-page").style.display = "none";
+window.addEventListener("pagehide",protectScreen);
 
-            document.getElementById("home").style.display = "block";
+/*
+  Disable browser restore of the previous scroll position.
+  A fresh navigation/refresh always lands on the 404 screen.
+*/
+if("scrollRestoration" in history){
+    history.scrollRestoration = "manual";
+}
 
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
-        }
-
-
-        /* =================================
-           COPY
-        ================================= */
-
-        async function copySection(id, button)
-        {
-            const text =
-                document.getElementById(id).textContent;
-
-            try
-            {
-                await navigator.clipboard.writeText(text);
-            }
-            catch
-            {
-                const textarea =
-                    document.createElement("textarea");
-
-                textarea.value = text;
-
-                document.body.appendChild(textarea);
-
-                textarea.select();
-
-                document.execCommand("copy");
-
-                textarea.remove();
-            }
-
-            const originalText = button.textContent;
-
-            button.textContent = "Copied ✓";
-
-            button.classList.add("copied");
-
-            setTimeout(function()
-            {
-                button.textContent = originalText;
-
-                button.classList.remove("copied");
-
-            }, 1500);
-        }
-
-
-        /* =================================
-           DARK / LIGHT MODE
-        ================================= */
-
-        const savedTheme =
-            localStorage.getItem("theme");
-
-        if (savedTheme === "dark")
-        {
-            document.body.classList.add("dark");
-
-            document.getElementById("themeToggle").textContent = "☀";
-        }
-
-
-        function toggleTheme()
-        {
-            document.body.classList.toggle("dark");
-
-            const isDark =
-                document.body.classList.contains("dark");
-
-            localStorage.setItem(
-                "theme",
-                isDark ? "dark" : "light"
-            );
-
-            document.getElementById("themeToggle").textContent =
-                isDark ? "☀" : "☾";
-        }
-
-    </script>
+/* Start locked every time the file is loaded. */
+show404();
+</script>
 
 </body>
 </html>
